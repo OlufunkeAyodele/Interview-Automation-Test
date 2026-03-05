@@ -1,0 +1,27 @@
+{
+  "validUsers": {
+    "standard":    { "username": "standard_user",          "password": "secret_sauce" },
+    "locked":      { "username": "locked_out_user",        "password": "secret_sauce" },
+    "problem":     { "username": "problem_user",           "password": "secret_sauce" },
+    "performance": { "username": "performance_glitch_user","password": "secret_sauce" },
+    "error":       { "username": "error_user",             "password": "secret_sauce" },
+    "visual":      { "username": "visual_user",            "password": "secret_sauce" }
+  },
+  "invalidUsers": {
+    "wrongPassword":   { "username": "standard_user",  "password": "wrong_password",   "expectedError": "Username and password do not match any user in this service" },
+    "wrongUsername":   { "username": "invalid_user",   "password": "secret_sauce",     "expectedError": "Username and password do not match any user in this service" },
+    "emptyBoth":       { "username": "",               "password": "",                 "expectedError": "Username is required" },
+    "emptyUsername":   { "username": "",               "password": "secret_sauce",     "expectedError": "Username is required" },
+    "emptyPassword":   { "username": "standard_user",  "password": "",                 "expectedError": "Password is required" },
+    "lockedOut":       { "username": "locked_out_user","password": "secret_sauce",     "expectedError": "Sorry, this user has been locked out" },
+    "sqlInjection":    { "username": "' OR '1'='1",    "password": "' OR '1'='1",     "expectedError": "Username and password do not match any user in this service" },
+    "xssAttempt":      { "username": "<script>alert('xss')</script>", "password": "secret_sauce", "expectedError": "Username and password do not match any user in this service" },
+    "uppercaseUser":   { "username": "STANDARD_USER",  "password": "secret_sauce",     "expectedError": "Username and password do not match any user in this service" },
+    "spacedUsername":  { "username": " standard_user ","password": "secret_sauce",     "expectedError": "Username and password do not match any user in this service" },
+    "specialChars":    { "username": "!@#$%^&*()",     "password": "!@#$%^&*()",       "expectedError": "Username and password do not match any user in this service" },
+    "longUsername":    { "username": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "password": "secret_sauce", "expectedError": "Username and password do not match any user in this service" },
+    "longPassword":    { "username": "standard_user",  "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "expectedError": "Username and password do not match any user in this service" },
+    "numericUser":     { "username": "123456",          "password": "secret_sauce",     "expectedError": "Username and password do not match any user in this service" }
+  }
+}
+

@@ -1,0 +1,23 @@
+{
+  "validInfo": {
+    "standard":      { "firstName": "John",      "lastName": "Doe",     "postalCode": "12345" },
+    "international": { "firstName": "Marie",     "lastName": "Dupont",  "postalCode": "75001" },
+    "hyphenatedName":{ "firstName": "Mary-Jane", "lastName": "O'Brien", "postalCode": "SW1A1AA" },
+    "numericName":   { "firstName": "12345",     "lastName": "67890",   "postalCode": "00000" }
+  },
+  "invalidInfo": {
+    "emptyAll":        { "firstName": "",          "lastName": "",    "postalCode": "",      "expectedError": "First Name is required" },
+    "emptyFirstName":  { "firstName": "",          "lastName": "Doe", "postalCode": "12345", "expectedError": "First Name is required" },
+    "emptyLastName":   { "firstName": "John",      "lastName": "",    "postalCode": "12345", "expectedError": "Last Name is required" },
+    "emptyPostalCode": { "firstName": "John",      "lastName": "Doe", "postalCode": "",      "expectedError": "Postal Code is required" },
+    "longFirstName":   { "firstName": "Johnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn", "lastName": "Doe", "postalCode": "12345", "expectedError": null },
+    "xssFirstName":    { "firstName": "<script>alert('xss')</script>", "lastName": "Doe",    "postalCode": "12345", "expectedError": null },
+    "specialZip":      { "firstName": "John",      "lastName": "Doe", "postalCode": "!@#$%", "expectedError": null }
+  },
+  "taxRate": 0.08,
+  "expectedMessages": {
+    "orderComplete": "Thank you for your order!",
+    "orderCompleteSubtext": "Your order has been dispatched, and will arrive just as fast as the pony can get there!"
+  }
+}
+
